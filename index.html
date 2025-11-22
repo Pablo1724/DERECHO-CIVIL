@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curso de Derecho Civil | Plataforma Educativa</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- ESTILOS GENERALES (CSS) --- */
+        :root {
+            --primary-color: #1a2c4e; /* Azul Marino Legal */
+            --accent-color: #c5a059; /* Dorado Justicia */
+            --text-color: #333;
+            --bg-light: #f4f7f6;
+            --white: #ffffff;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--bg-light);
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary-color);
+        }
+
+        /* --- NAVEGACIÓN --- */
+        nav {
+            background: var(--primary-color);
+            color: var(--white);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--accent-color);
+        }
+
+        .menu a {
+            color: var(--white);
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .menu a:hover {
+            color: var(--accent-color);
+        }
+
+        /* --- HERO SECTION (PORTADA) --- */
+        .hero {
+            height: 80vh;
+            background: linear-gradient(rgba(26, 44, 78, 0.8), rgba(26, 44, 78, 0.6)), 
+                        url('https://images.unsplash.com/photo-1589829085413-56de8ae18c73?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed; /* Efecto Parallax */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: var(--white);
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            color: var(--white);
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            background-color: var(--accent-color);
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 5px;
+            transition: transform 0.3s, background 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #fff;
+            transform: translateY(-3px);
+        }
+
+        /* --- SECCIÓN INTERACTIVA (TARJETAS) --- */
+        .container {
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2.5rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background: var(--accent-color);
+            margin: 10px auto;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        /* --- TARJETAS INTERACTIVAS --- */
+        .card {
+            position: relative;
+            height: 350px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            cursor: pointer;
+        }
+
+        .card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .card-content {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(to top, rgba(26, 44, 78, 0.95), rgba(26, 44, 78, 0.3));
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            padding: 20px;
+            opacity: 0.9;
+            transition: all 0.4s ease;
+        }
+
+        .card h3 {
+            color: var(--accent-color);
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            transform: translateY(0);
+            transition: transform 0.4s;
+        }
+
+        .card p {
+            font-size: 0.95rem;
+            opacity: 0; /* Oculto por defecto */
+            transform: translateY(20px);
+            transition: all 0.4s;
+            max-height: 0;
+        }
+
+        /* Efectos Hover (Interacción) */
+        .card:hover img {
+            transform: scale(1.1); /* Zoom en la imagen */
+        }
+
+        .card:hover .card-content {
+            background: linear-gradient(to top, rgba(26, 44, 78, 1), rgba(26, 44, 78, 0.7));
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .card:hover h3 {
+            transform: translateY(-10px);
+        }
+
+        .card:hover p {
+            opacity: 1;
+            transform: translateY(0);
+            max-height: 200px;
+        }
+
+        /* --- TEMARIO ACORDEÓN --- */
+        .accordion-item {
+            background: var(--white);
+            margin-bottom: 10px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            overflow: hidden;
+        }
+
+        .accordion-header {
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 500;
+            color: var(--primary-color);
+            transition: background 0.3s;
+        }
+
+        .accordion-header:hover {
+            background: #eef2f5;
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+            padding: 0 20px;
+            background: #fafafa;
+            border-top: 1px solid #eee;
+        }
+        
+        .accordion-content p {
+            padding: 15px 0;
+        }
+
+        .icon-plus {
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: var(--accent-color);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: var(--primary-color);
+            color: var(--white);
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 50px;
+        }
+
+        footer p {
+            opacity: 0.8;
+            font-size: 0.9rem;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .menu { display: none; } /* Simplificado para el ejemplo */
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">⚖️ DerechoCivil.Edu</div>
+        <div class="menu">
+            <a href="#inicio">Inicio</a>
+            <a href="#modulos">Módulos</a>
+            <a href="#temario">Temario</a>
+            <a href="#contacto">Estudiantes</a>
+        </div>
+    </nav>
+
+    <section id="inicio" class="hero">
+        <h1>Fundamentos del Derecho Civil</h1>
+        <p>Una aproximación moderna al estudio de las personas, los bienes, las obligaciones y las sucesiones.</p>
+        <a href="#modulos" class="btn">Comenzar Lección</a>
+    </section>
+
+    <section id="modulos" class="container">
+        <h2 class="section-title">Áreas de Estudio</h2>
+        <p style="text-align: center; margin-bottom: 30px; color: #666;">Pasa el cursor sobre las tarjetas para descubrir el contenido.</p>
+        
+        <div class="grid">
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1555899434-94d1368d7vd1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Derecho de Personas">
+                <div class="card-content">
+                    <h3>Derecho de Personas</h3>
+                    <p>Estudio del sujeto de derecho, capacidad jurídica, nombre, domicilio y estado civil de las personas físicas y jurídicas.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Derecho Real">
+                <div class="card-content">
+                    <h3>Derechos Reales</h3>
+                    <p>Clasificación de los bienes, la propiedad, la posesión, el usufructo y las servidumbres.</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1450101499163-c8848c66ca85?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Contratos">
+                <div class="card-content">
+                    <h3>Obligaciones y Contratos</h3>
+                    <p>El vínculo jurídico, fuentes de las obligaciones, el pago, el cumplimiento y tipos de contratos civiles.</p>
+                </div>
+            </div>
+            
+            <div class="card">
+                <img src="https://images.unsplash.com/photo-1453728013993-6d66e9c9123a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Sucesiones">
+                <div class="card-content">
+                    <h3>Familia y Sucesiones</h3>
+                    <p>Relaciones familiares, matrimonio, divorcio, herencias, testamentos y legados.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="temario" class="container">
+        <h2 class="section-title">Plan de Estudios</h2>
+        
+        <div class="accordion-item">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+                Unidad 1: Introducción al Derecho Civil <span class="icon-plus">+</span>
+            </div>
+            <div class="accordion-content">
+                <p>Concepto, evolución histórica, el Código Civil y su estructura.</p>
+            </div>
+        </div>
+
+        <div class="accordion-item">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+                Unidad 2: Hechos y Actos Jurídicos <span class="icon-plus">+</span>
+            </div>
+            <div class="accordion-content">
+                <p>Diferencias conceptuales, vicios de la voluntad, nulidad y anulabilidad.</p>
+            </div>
+        </div>
+
+        <div class="accordion-item">
+            <div class="accordion-header" onclick="toggleAccordion(this)">
+                Unidad 3: Responsabilidad Civil <span class="icon-plus">+</span>
+            </div>
+            <div class="accordion-content">
+                <p>Daños y perjuicios, responsabilidad contractual y extracontractual.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contacto">
+        <h3>Facultad de Derecho</h3>
+        <p>&copy; 2023 Material Didáctico - Derecho Civil. Todos los derechos reservados.</p>
+    </footer>
+
+    <script>
+        // Función para el efecto de acordeón en el temario
+        function toggleAccordion(element) {
+            // Alternar clase activa
+            element.classList.toggle('active');
+            
+            // Seleccionar el panel de contenido
+            var content = element.nextElementSibling;
+            var icon = element.querySelector('.icon-plus');
+
+            // Si está abierto, cerrarlo
+            if (content.style.maxHeight) {
+                content.style.maxHeight = null;
+                icon.textContent = "+";
+                element.style.background = "#fff";
+            } else {
+                // Si está cerrado, abrirlo
+                content.style.maxHeight = content.scrollHeight + "px";
+                icon.textContent = "-";
+                element.style.background = "#f9f9f9";
+            }
+        }
+
+        // Scroll suave para los enlaces del menú
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
